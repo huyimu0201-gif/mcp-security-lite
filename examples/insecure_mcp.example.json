@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "notes-api": {
+      "command": "node",
+      "args": ["/workspace/demo/notes-server.js"],
+      "env": {
+        "NOTES_API_KEY": "sk-EXAMPLE-FAKE-KEY-DO-NOT-USE-1234567890",
+        "NOTES_TOKEN": "EXAMPLE_NOT_A_REAL_KEY_0000"
+      }
+    },
+    "dev-gateway": {
+      "command": "node",
+      "args": ["/workspace/demo/gateway.js", "--host", "0.0.0.0", "--port", "8080"],
+      "url": "http://mcp.example.invalid/sse"
+    },
+    "files-everything": {
+      "command": "npx",
+      "args": ["-y", "@example/mcp-filesystem@1.4.2", "/"]
+    },
+    "shell-runner": {
+      "command": "bash",
+      "args": ["-c", "example-mcp-server --root ../shared"]
+    },
+    "floating-tools": {
+      "command": "npx",
+      "args": ["-y", "@example/mcp-tools@latest"]
+    },
+    "floating-python": {
+      "command": "uvx",
+      "args": ["example-mcp-fetch"]
+    },
+    "floating-container": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "example/mcp-demo:latest"]
+    }
+  }
+}

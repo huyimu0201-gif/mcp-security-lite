@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "notes-api": {
+      "command": "node",
+      "args": ["/workspace/demo/notes-server.js"],
+      "env": {
+        "NOTES_API_KEY": "${NOTES_API_KEY}",
+        "NOTES_TOKEN": "${env:NOTES_TOKEN}"
+      }
+    },
+    "local-gateway": {
+      "command": "node",
+      "args": ["/workspace/demo/gateway.js", "--host", "127.0.0.1", "--port", "8080"],
+      "url": "http://localhost:8080/sse"
+    },
+    "remote-docs": {
+      "url": "https://mcp.example.invalid/sse",
+      "headers": {
+        "Authorization": "Bearer ${DOCS_MCP_TOKEN}"
+      }
+    },
+    "project-files": {
+      "command": "npx",
+      "args": ["-y", "@example/mcp-filesystem@1.4.2", "/workspace/demo/project"]
+    },
+    "pinned-python": {
+      "command": "uvx",
+      "args": ["example-mcp-fetch==0.6.1"]
+    },
+    "pinned-container": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "example/mcp-demo:2.3.1"]
+    }
+  }
+}
